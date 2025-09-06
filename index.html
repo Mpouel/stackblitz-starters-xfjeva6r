@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cube.js Demo</title>
+    <script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cubejs@latest/lib/cube.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cubejs@latest/lib/async.js"></script>
+  </head>
+  <body>
+    <p id="status">Initialisation en cours...</p>
+    <button id="scramble">Générer un mélange</button>
+    <p id="result"></p>
+
+    <script>
+      const Cube = require('cubejs');
+
+      // Create a new cube instance
+      const cube = new Cube();
+
+      // Scramble the cube using your scramble string
+      cube.scramble("R U R' U'");
+
+      // Solve the cube and get the solution
+      const solution = cube.solve();
+
+      // Output the solution
+      document.getElementById('result').innerHTML = 'Solution:' + solution;
+    </script>
+  </body>
+</html>
